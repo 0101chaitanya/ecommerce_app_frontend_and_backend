@@ -1,0 +1,20 @@
+POST http://localhost:2000/api/product/add-product
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWQ0ZjQ4YmJjYjZhMjRiMzIzNDViYjAiLCJyb2xlIjoic2VsbGVyIiwiaWF0IjoxNzc1NTcwNjU1LCJleHAiOjE3NzU1NzE1NTV9.FzMAWvOCw1wyImRrr9T8fXmVDoyr0QBtD3wYUQwjr8s
+Content-Type: application/json
+
+{
+  "seller": "69d4f48bbcb6a24b32345bb0",
+  "name":  "A fox",
+  "description":  "An old fox",
+  "price":  2000,
+  "category":  "animal",
+  "stock":  22,
+  "images": ""
+}
+
+###
+GET http://localhost:2000/api/product/my-products
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWQ0ZjQ4YmJjYjZhMjRiMzIzNDViYjAiLCJyb2xlIjoic2VsbGVyIiwiaWF0IjoxNzc1NTcwNjU1LCJleHAiOjE3NzU1NzE1NTV9.FzMAWvOCw1wyImRrr9T8fXmVDoyr0QBtD3wYUQwjr8s
+Accept: application/json
+
+###

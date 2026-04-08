@@ -11,8 +11,7 @@ const connectDB = async(app)=>{
             bucketName:'uploads'
         })
         app.locals.bucket = bucket
-        console.log('Grid file storage bucket created')
-    }
+      }
     catch(err){
         console.log("Error while connecting DB",err)
         process.exit(1)

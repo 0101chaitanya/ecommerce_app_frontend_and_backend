@@ -3,17 +3,17 @@
 
 const mongoose = require('mongoose')
 
-const ProductSchema = mongoose.Schema({
+const ProductSchema = new mongoose.Schema({
     seller: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "Seller"
+        ref: "seller"
     },
     name: String,
     description: String,
     price: Number,
     category: String,
     stock: Number,
-    image: [
+    images: [
         {
             type: mongoose.Schema.Types.ObjectId
         }

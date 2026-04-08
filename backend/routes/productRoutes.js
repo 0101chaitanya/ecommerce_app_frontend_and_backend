@@ -1,12 +1,12 @@
 const express = require("express")
-const { protect, authorizeRole } = require("../middleware/authMiddleware")
+const {protect, authorizeRole} = require("../middleware/authMiddleware")
 const router = express.Router()
 const mongoose = require("mongoose")
 const Product = require("../models/Product.js")
 const multer = require("multer")
 
 
-const upload = multer({ storage: multer.memoryStorage() })
+const upload = multer({storage: multer.memoryStorage()})
 
 function uploadToGridFS(bucket, file) {
     return new Promise((resolve, reject) => {
@@ -26,16 +26,14 @@ router.post("/add-product",
     authorizeRole(["seller"]),
     upload.array("images", 5),
     async (req, res) => {
-        console.log("REquenst reached product route")
+        console.log("Request reached product route")
         try {
-            const { name, description, price, category, stock } = req.body
+            const {name, description, price, category, stock} = req.body
             const bucket = req.app.locals.bucket
             const imageIds = []
-            console.log(req.body)
-            console.log(req.files)
 
 
-           for (let file of req.files) {
+            for (let file of req.files ?? []) {
                 const id = await uploadToGridFS(bucket, file)
                 if (id) imageIds.push(id)
             }
@@ -48,14 +46,15 @@ router.post("/add-product",
                 price,
                 category,
                 stock,
-                image: imageIds
+                images: imageIds
             })
             console.log("Seller adding products")
-            console.log(newProduct)
 
-            return res.status(200).json({ message: "Product added successfully", product: newProduct })
-        }
-        catch (err) {
+            return res.status(200).json({
+                message: "Product added successfully",
+                product: newProduct
+            })
+        } catch (err) {
             console.log(err)
             res.status(500).json({
                 message: "Error while adding product"
@@ -71,20 +70,20 @@ router.get('/my-products',
     async (req, res) => {
 
         try {
+            console.log("ih")
+
 
             const products = await Product.find({
                 seller: req.user._id
             })
-                .populate('seller', 'name email')
-                .sort({ createdAt: -1 })
+                .populate('seller', 'name email').sort({ createdAt: -1 })
 
-            res.status(200).json(products)
+            return res.status(200).json(products)
 
 
-        }
-        catch (err) {
+        } catch (err) {
             console.log("error in add-product route", err)
-            return res.status(500).json({ message: "internal server error" })
+            return res.status(500).json({message: "internal server error"})
         }
     }
 )
@@ -102,33 +101,29 @@ router.get('/image/:id', async (req, res) => {
         })
 
         downloadStream.on('error', () => {
-            return res.status(404).json({ message: 'Image not found' })
+            return res.status(404).json({message: 'Image not found'})
         })
 
         downloadStream.on('end', () => {
             res.end()
         })
-    }
-
-    catch (err) {
+    } catch (err) {
         console.log('Error in get-images route', err)
-        return res.status(500).json({ message: "Error when fetching images from the server" })
+        return res.status(500).json({message: "Error when fetching images from the server"})
     }
 })
 
 // router get all products
-router.get('/all-products',async(req,res)=>{
-    try{
+router.get('/all-products', async (req, res) => {
+    try {
 
-        const products = await Product.find()
-                            .populate('seller','name email')
-                            .sort({createdAt:-1})
-                            
+        const products = await Product.find().populate('seller', 'name email')
+            .sort({createdAt: -1})
+
         return res.status(200).json(products)
-    }
-    catch(err){
-        console.log('Error in all-products router',err)
-        return res.status(500).json({message:'Error while fetching products'})
+    } catch (err) {
+        console.log('Error in all-products router', err)
+        return res.status(500).json({message: 'Error while fetching products'})
     }
 })
 

@@ -26,7 +26,6 @@ const protect = async (req, res, next) => {
     }
 }
 const authorizeRole = (roles) => {
-    console.log('authorize--------->')
     return (req, res, next) => {
         if (!roles.includes(req.user.role)) {
 

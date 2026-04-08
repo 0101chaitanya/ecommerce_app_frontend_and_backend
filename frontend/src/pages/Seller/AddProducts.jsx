@@ -22,6 +22,7 @@ export default function AddProducts() {
   }
 
   function handleImageChange(e) {
+    console.log(e.target.value)
 
     setImages(Array.from(e.target.files))
   }
@@ -39,6 +40,7 @@ export default function AddProducts() {
     for (let i = 0; i < images.length; i++) {
       formData.append('images', images[i])
     }
+    console.log(formData.get('images'))
 
     console.log(images, Array.isArray(images))
 
@@ -52,14 +54,17 @@ export default function AddProducts() {
       })
         .then(res => {
           alert(res.data.message)
-          setProduct({
+          e.target.reset();
+          setProduct(prev =>({
             name: "", description: "", price: "", category: "", stock: ""
-          })
+          }))
           setLoading(false)
           setImages([])
           if (fileInputRef.current) {
             fileInputRef.current.value = '';
           }
+          console.log(product)
+
         })
         .catch(err => console.log('error in add-product route',err))
 

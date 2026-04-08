@@ -24,9 +24,9 @@ export default function Navigation() {
         user?.role === "seller" &&
         <>
           <Link to="/seller/add-product">Add product</Link>
-          <Link to="/seller/dashboard">Dashbooard</Link>
+          {/*<Link to="/seller/dashboard">Dashboard</Link>*/}
         
-          <Link onClick={logout}>LogOut</Link>
+          <Link onClick={logout}>Log Out</Link>
 
         </>
       }
@@ -35,9 +35,9 @@ export default function Navigation() {
         <>
           <Link to="/buyer/cart">Cart</Link>
           <Link to="/buyer/order">Orders</Link>
-          <Link to="/buyer/dashboard">Dashbooard</Link>
+          <Link to="/buyer/dashboard">Dashboard</Link>
         
-          <Link onClick={logout}>LogOut</Link>
+          <Link onClick={logout}>Log Out</Link>
         </>
       }
     </div>

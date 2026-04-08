@@ -19,10 +19,8 @@ export default function App() {
       <BrowserRouter>
         <AuthProvider>
           <Navigation />
-      
-
           <Routes>
-            <Route path="/" element={<Home />}>Home</Route>
+            <Route path="/" element={<Home />}/>
             <Route path='/register' element={<RegisterSelection />} />
             <Route path='/seller/register' element={<SellerRegister />} />
             <Route path='/login' element={<LoginSelection />} />

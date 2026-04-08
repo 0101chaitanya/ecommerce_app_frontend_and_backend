@@ -139,7 +139,7 @@ router.post("/login", async (req, res) => {
 })
 
 
-router.post("/regenerate-access-token", async (req, res) => {
+/*router.post("/regenerate-access-token", async (req, res) => {
     try {
         // Get the token from cookies
         const refreshToken = req.cookies.refreshToken
@@ -164,9 +164,9 @@ router.post("/regenerate-access-token", async (req, res) => {
         console.log("Error in /regenerate-access-token route", err)
         return res.status(500).json({ message: "Internal server Error" })
     }
-})
+})*/
 
-router.post("/logout", async (req, res) => {
+/*router.post("/logout", async (req, res) => {
     // We have to clear the cookies in the browser 
     // Get the refreshToken in cookies
     const refreshToken = req.cookies.refreshToken
@@ -179,7 +179,7 @@ router.post("/logout", async (req, res) => {
     return res.status(201).json({ message: "User logged out succesfully" })
 
 
-})
+})*/
 
 
 module.exports = router
